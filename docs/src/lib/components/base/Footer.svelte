@@ -1,9 +1,10 @@
 <script lang="ts">
+    import { asset, resolve } from '$app/paths'
     import { motion } from '@humanspeak/svelte-motion'
 </script>
 
-<footer>
-    <p class="w-full text-center">
+<footer class="flex flex-col items-center justify-between gap-1 px-2 text-sm sm:flex-row">
+    <p class="text-center">
         Made with <motion.span
             animate={{
                 scale: [1, 1.2, 1, 1.1, 1]
@@ -19,8 +20,38 @@
         >
             <i class="fa-duotone fa-heart"></i>
         </motion.span> by
-        <a class="humanspeak" target="_blank" href="https://humanspeak.com">Humanspeak</a>
+        <a
+            class="humanspeak underline-offset-4 hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://humanspeak.com"
+        >
+            Humanspeak
+        </a>
     </p>
+    <nav
+        aria-label="Footer navigation"
+        class="text-muted-foreground flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs"
+    >
+        <a href={resolve('/docs')} class="hover:text-foreground transition-colors">Documentation</a>
+        <a href={asset('llms.txt')} class="hover:text-foreground transition-colors">llms.txt</a>
+        <a
+            href="https://svelte.page"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-foreground transition-colors"
+        >
+            All Svelte Libraries
+        </a>
+        <a
+            href="https://markdown.svelte.page"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-foreground transition-colors"
+        >
+            Svelte Markdown
+        </a>
+    </nav>
 </footer>
 
 <style>
