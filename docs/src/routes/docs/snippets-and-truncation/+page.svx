@@ -1,0 +1,89 @@
+---
+title: "Snippets & Truncation"
+description: "Use Svelte 5 preHtml and postHtml snippets and maxLength truncation with @humanspeak/svelte-purify."
+---
+
+<script lang="ts">
+    import { DocHeroCard, getSeoContext } from '@humanspeak/docs-kit'
+
+    const seo = getSeoContext()
+    if (seo) {
+        seo.title = 'Snippets & Truncation | Docs | Svelte Purify'
+        seo.description =
+            'Render before/after UI with Svelte 5 preHtml and postHtml snippets and bound sanitized HTML length with maxLength.'
+        seo.ogTitle = 'Snippets & Truncation'
+        seo.ogTagline = 'Reactive Svelte 5 snippet hooks and maxLength truncation'
+        seo.ogFeatures = ['preHtml Snippet', 'postHtml Snippet', 'maxLength', 'Length Telemetry']
+        seo.ogSlug = 'docs-snippets-and-truncation'
+    }
+</script>
+
+<DocHeroCard
+    figNo="FIG-DOC-004"
+    figLabel="SNIPPETS & TRUNCATION"
+    slug="docs/snippets-and-truncation"
+    title="snippets &"
+    accent="truncation"
+    tagline="Wrap sanitized output with Svelte 5 snippet blocks that react to the sanitized HTML length, and bound output with maxLength."
+    ctas={[
+        { href: '/examples/snippet-hooks', label: 'snippet hooks demo ↗', primary: true },
+        { href: '/examples/truncation', label: 'truncation demo' }
+    ]}
+/>
+
+## `preHtml` and `postHtml` Snippets
+
+`SveltePurify` accepts two optional Svelte 5 snippet props: `preHtml` and `postHtml`. Both receive a single `number` parameter equal to the character length of the full sanitized HTML string (before any `maxLength` slice is applied).
+
+```svelte
+<script lang="ts">
+    import { SveltePurify } from '@humanspeak/svelte-purify'
+
+    const html = '<p><strong>Notice:</strong> Your deployment completed cleanly.</p>'
+</script>
+
+<SveltePurify {html}>
+    {#snippet preHtml(sanitizedLength)}
+        <div class="mb-2 text-xs text-muted-foreground">
+            Sanitized payload: {sanitizedLength} characters
+        </div>
+    {/snippet}
+
+    {#snippet postHtml(sanitizedLength)}
+        {#if sanitizedLength === 0}
+            <p class="text-sm italic text-muted-foreground">
+                All markup was stripped by the active sanitization policy.
+            </p>
+        {/if}
+    {/snippet}
+</SveltePurify>
+```
+
+Because both snippets render inside the same client-mount guard as the sanitized output, your wrapper chrome stays synchronized with the rendered HTML.
+
+## Bounding Output with `maxLength`
+
+Pass `maxLength` to slice the sanitized HTML string to at most `N` characters:
+
+```svelte
+<SveltePurify {html} maxLength={120}>
+    {#snippet postHtml(sanitizedLength)}
+        {#if sanitizedLength > 120}
+            <span class="text-xs text-muted-foreground">
+                (showing first 120 of {sanitizedLength} chars)
+            </span>
+        {/if}
+    {/snippet}
+</SveltePurify>
+```
+
+### Important Note on Mid-Tag Slicing
+
+`maxLength` slices the sanitized string with `sanitize.html.slice(0, maxLength)`. When your HTML contains long tags or nested attributes, slicing mid-tag can cut an opening tag in half (browsers recover gracefully, or you can combine `maxLength` with `options={{ ALLOWED_TAGS: [] }}` when generating plain-text card excerpts so truncation always falls on visible text).
+
+## See also
+
+- [preHtml & postHtml Snippets example](/examples/snippet-hooks) — interactive demo with live length badges and empty-state handling.
+- [Length Truncation example](/examples/truncation) — live `maxLength` slider with plain-text vs rich HTML modes.
+- [API Reference](/docs/api-reference) — exact TypeScript signatures for `preHtml`, `postHtml`, and `maxLength`.
+- [DOMPurify Options](/docs/dompurify-options) — stripping tags with `ALLOWED_TAGS: []` for clean plain-text previews.

@@ -1,6 +1,15 @@
 packages:
     - .
     - docs
+allowBuilds:
+    '@humanspeak/docs-kit@git+https://github.com/humanspeak/docs-kit.git': true
+    core-js: false
+    esbuild: true
+    sharp: true
+    workerd: true
 minimumReleaseAge: 2880
 minimumReleaseAgeExclude:
     - '@humanspeak/*'
+# docs-kit is a git-hosted dependency whose prepare script builds dist/.
+onlyBuiltDependencies:
+    - '@humanspeak/docs-kit'

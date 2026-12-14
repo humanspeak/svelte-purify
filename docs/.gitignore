@@ -1,9 +1,10 @@
-test-results
 node_modules
 
 # Output
 .output
 .vercel
+.netlify
+.wrangler
 /.svelte-kit
 /build
 
@@ -21,5 +22,33 @@ Thumbs.db
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
-# Sentry Config File
-.env.sentry-build-plugin
+# Generated social card images
+static/social-cards/
+static/og-default.png
+static/twitter-default.png
+
+# Generated sitemap manifest
+src/lib/sitemap-manifest.json
+
+# Generated demo manifest (docs-kit's demoManifestPlugin output)
+src/lib/demo-manifest.json
+src/lib/demo-loaders.ts
+src/lib/demo-virtual.d.ts
+
+# Generated GitHub stats (build artifact)
+src/lib/github-stats.json
+
+# Generated per-doc markdown mirrors (LLM citation surface)
+static/docs/
+
+# Generated example markdown mirrors
+static/examples.md
+static/examples/
+
+# Generated llms.txt + llms-full.txt
+static/llms*.txt
+static/compare/
+
+.dev.vars*
+!.dev.vars.example
+.claude/

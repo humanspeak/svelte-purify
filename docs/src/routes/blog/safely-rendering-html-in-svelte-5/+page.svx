@@ -1,0 +1,78 @@
+---
+title: Safely Rendering Untrusted HTML in Svelte 5 Without XSS
+date: '2026-12-14T10:00:00-05:00'
+description: Why raw {@html} exposes Svelte 5 apps to XSS attacks, how DOMPurify neutralizes malicious payloads, and how to wire edge-safe sanitization in SvelteKit without jsdom.
+tags:
+    - svelte-5
+    - xss
+    - dompurify
+    - security
+    - sveltekit
+author: Jason Kummerl
+readingTime: 5
+---
+
+<script lang="ts">
+    import { docsConfig } from '#lib/docs-config.js'
+    import { BlogPostV2, type BlogPostMeta } from '@humanspeak/docs-kit/blog'
+
+    const post: BlogPostMeta = {
+        slug: 'safely-rendering-html-in-svelte-5',
+        title: 'Safely Rendering Untrusted HTML in Svelte 5 Without XSS',
+        date: '2026-12-14T10:00:00-05:00',
+        description:
+            'Why raw {@html} exposes Svelte 5 apps to XSS attacks, how DOMPurify neutralizes malicious payloads, and how to wire edge-safe sanitization in SvelteKit without jsdom.',
+        tags: ['svelte-5', 'xss', 'dompurify', 'security', 'sveltekit'],
+        author: 'Jason Kummerl',
+        readingTime: 5
+    }
+</script>
+
+<BlogPostV2 {post} config={docsConfig}>
+
+Svelte’s `{@html ...}` tag is deceptively convenient: hand it a string of HTML from a CMS, email body, rich-text editor, or LLM tool response and it renders immediately. The catch is that `{@html}` performs **zero sanitization** — any `<script>`, `<img onerror="...">`, or `javascript:` link executes with full access to your user’s session.
+
+## Why regex stripping fails
+
+Developers frequently reach for a quick `.replace(/<script[\s\S]*?<\/script>/gi, '')` before `{@html}`. Attackers bypass regex filters effortlessly using:
+
+- Inline event handlers like `<img src=x onerror=alert(1)>` or `<svg onload=alert(1)>`
+- Protocol tricks like `<a href="javascript:alert(1)">click</a>` or entity-encoded URLs
+- Mutation XSS (mXSS) where a browser’s HTML5 parser rewrites malformed nesting inside `<math>` or `<svg>` into executable markup
+
+Real sanitization requires the browser’s own DOM parser — which is why [DOMPurify](https://github.com/cure53/DOMPurify) remains the industry standard.
+
+## Dropping in `@humanspeak/svelte-purify`
+
+Wiring raw `dompurify` manually in every SvelteKit component means repeating `window` guards, `onMount` hydration checks, `$derived` reactivity, and ESLint suppressions for `{@html}`. `@humanspeak/svelte-purify` encapsulates that boilerplate in a single Svelte 5 component:
+
+```svelte
+<script lang="ts">
+    import { SveltePurify, type Config } from '@humanspeak/svelte-purify'
+
+    const { html }: { html: string } = $props()
+
+    const options: Config = {
+        ALLOWED_TAGS: ['p', 'strong', 'em', 'a', 'ul', 'ol', 'li', 'code'],
+        ALLOWED_ATTR: ['href', 'title']
+    }
+</script>
+
+<SveltePurify {html} {options} />
+```
+
+Because `SveltePurify` gates sanitization on client mount without bundling `jsdom`, it deploys cleanly to Cloudflare Workers, Pages, Vercel Edge, and Node (see [SSR & Edge Rendering](/docs/ssr-and-hydration) and [Svelte Purify vs isomorphic-dompurify](/compare/vs-isomorphic-dompurify)).
+
+## Tightening policies and adding truncation
+
+You don’t have to settle for a single global allowlist:
+
+- Pass `options={{ ALLOWED_TAGS: [] }}` alongside `maxLength={140}` to turn noisy rich HTML into safe plain-text excerpts (read [Snippets & Truncation](/docs/snippets-and-truncation)).
+- Use `options={{ USE_PROFILES: { html: true } }}` when you want to disable SVG and MathML entirely (read [DOMPurify Options](/docs/dompurify-options)).
+- If your content starts as Markdown instead of HTML, pair with [`@humanspeak/svelte-markdown`](https://markdown.svelte.page) and its [security guide](https://markdown.svelte.page/docs/advanced/security).
+
+## Try it live
+
+Throw real `<script>`, `onerror`, and `javascript:` payloads at the component right in your browser on the [XSS Attack Stripping example](/examples/xss-defense) or test custom markup in the [Interactive Playground](/examples/playground). For a side-by-side breakdown of alternatives, visit [Svelte Purify vs Raw `{@html}`](/compare/vs-raw-html) or start from the [Get Started docs](/docs).
+
+</BlogPostV2>

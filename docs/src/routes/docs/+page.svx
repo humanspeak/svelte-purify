@@ -1,0 +1,112 @@
+---
+title: "Get started with Svelte Purify"
+description: "Install @humanspeak/svelte-purify and safely sanitize untrusted HTML in Svelte 5 with DOMPurify, full Config passthrough, truncation, and SSR-safe edge rendering."
+---
+
+<script lang="ts">
+    import { DocHeroCard, getSeoContext } from '@humanspeak/docs-kit'
+
+    const seo = getSeoContext()
+    if (seo) {
+        seo.title = 'Get Started | Docs | Svelte Purify'
+        seo.description =
+            'Install @humanspeak/svelte-purify and safely render untrusted HTML in Svelte 5 with DOMPurify, Config passthrough, output truncation, and snippet hooks.'
+        seo.ogTitle = 'Get Started'
+        seo.ogTagline = 'Safe HTML rendering for Svelte 5 powered by DOMPurify'
+        seo.ogFeatures = ['DOMPurify Engine', 'Full Config API', 'Svelte 5 Snippets', 'SSR-Safe']
+        seo.ogSlug = 'docs'
+    }
+</script>
+
+<DocHeroCard
+    figNo="FIG-DOC-001"
+    figLabel="GET STARTED"
+    slug="docs"
+    title="get"
+    accent="started"
+    tagline="Drop-in DOMPurify sanitization for Svelte 5 — strips scripts, event handlers, and unsafe URLs while staying SSR-safe on edge runtimes."
+    ctas={[
+        { href: '/examples/playground', label: 'try live playground ↗', primary: true },
+        { href: '/docs/api-reference', label: 'api reference' },
+        { href: '/compare', label: 'compare alternatives' }
+    ]}
+/>
+
+## Installation
+
+Install `@humanspeak/svelte-purify` with your preferred package manager (`dompurify` is included as the sole runtime dependency):
+
+```bash
+pnpm add @humanspeak/svelte-purify
+# or
+npm install @humanspeak/svelte-purify
+# or
+yarn add @humanspeak/svelte-purify
+```
+
+## Quick Start
+
+Replace raw `{@html content}` with `<SveltePurify {html} />`. DOMPurify automatically strips `<script>` tags, inline event handlers (`onerror`, `onclick`), and dangerous URL protocols (`javascript:`):
+
+```svelte
+<script lang="ts">
+    import { SveltePurify } from '@humanspeak/svelte-purify'
+
+    const html = '<p>Hello <strong>world</strong><script>alert("xss")<\/script></p>'
+</script>
+
+<SveltePurify {html} />
+```
+
+## Passing DOMPurify Options
+
+Every standard DOMPurify `Config` option is forwarded through the `options` prop. Tighten an allowlist or forbid specific tags without losing TypeScript autocomplete:
+
+```svelte
+<script lang="ts">
+    import { SveltePurify, type Config } from '@humanspeak/svelte-purify'
+
+    const html = '<a href="javascript:alert(1)" title="blocked">Click me</a> <p>Safe paragraph</p>'
+    const options: Config = {
+        ALLOWED_TAGS: ['p', 'a', 'strong', 'em'],
+        ALLOWED_ATTR: ['href', 'title']
+    }
+</script>
+
+<SveltePurify {html} {options} />
+```
+
+See the [DOMPurify Options guide](/docs/dompurify-options) for policy presets and allowlist patterns, or experiment interactively in the [DOMPurify policy presets example](/examples/policy-presets).
+
+## Truncation and Snippet Hooks
+
+Use `maxLength` to cap the sanitized HTML length, and `preHtml` / `postHtml` Svelte 5 snippets to render UI around the sanitized output using its character count:
+
+```svelte
+<script lang="ts">
+    import { SveltePurify } from '@humanspeak/svelte-purify'
+
+    const html = '<p><strong>Safe</strong> user-submitted bio text.</p>'
+</script>
+
+<SveltePurify {html} maxLength={160}>
+    {#snippet preHtml(length)}
+        <p class="text-xs text-muted-foreground">Sanitized length: {length} chars</p>
+    {/snippet}
+    {#snippet postHtml(length)}
+        {#if length > 160}
+            <span class="text-xs">…truncated</span>
+        {/if}
+    {/snippet}
+</SveltePurify>
+```
+
+Read the full [Snippets & Truncation guide](/docs/snippets-and-truncation) for patterns and caveats.
+
+## Next Steps
+
+- Inspect all props and exported types in the [API Reference](/docs/api-reference).
+- Review XSS threat models and CSP pairing in [Security & XSS Defense](/docs/security).
+- Understand how client-mount sanitization works on Cloudflare Workers and Node in [SSR & Edge Rendering](/docs/ssr-and-hydration).
+- Compare trade-offs against `dompurify`, `isomorphic-dompurify`, `sanitize-html`, and raw `{@html}` on the [Compare page](/compare), or read [Safely Rendering Untrusted HTML in Svelte 5](/blog/safely-rendering-html-in-svelte-5).
+- Rendering Markdown rather than raw HTML? Pair with [`@humanspeak/svelte-markdown`](https://markdown.svelte.page) and its [security guide](https://markdown.svelte.page/docs/advanced/security).

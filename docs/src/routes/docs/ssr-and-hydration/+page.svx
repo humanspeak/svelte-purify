@@ -1,0 +1,62 @@
+---
+title: "SSR & Edge Rendering"
+description: "How @humanspeak/svelte-purify stays SSR-safe with zero jsdom dependency on Cloudflare Workers, Pages, Vercel Edge, and Node."
+---
+
+<script lang="ts">
+    import { DocHeroCard, getSeoContext } from '@humanspeak/docs-kit'
+
+    const seo = getSeoContext()
+    if (seo) {
+        seo.title = 'SSR & Edge Rendering | Docs | Svelte Purify'
+        seo.description =
+            'Learn how SveltePurify handles SvelteKit SSR, Cloudflare Workers, and client hydration without pulling jsdom into your server bundle.'
+        seo.ogTitle = 'SSR & Edge Rendering'
+        seo.ogTagline = 'Zero-jsdom SSR safety for SvelteKit and Cloudflare Workers'
+        seo.ogFeatures = ['Zero jsdom', 'Cloudflare Workers', 'Clean Hydration', 'Edge Ready']
+        seo.ogSlug = 'docs-ssr-and-hydration'
+    }
+</script>
+
+<DocHeroCard
+    figNo="FIG-DOC-006"
+    figLabel="SSR & EDGE"
+    slug="docs/ssr-and-hydration"
+    title="ssr &"
+    accent="edge rendering"
+    tagline="Zero jsdom, zero server crashes, and zero hydration mismatches across Cloudflare Workers, Vercel Edge, and Node."
+    ctas={[
+        { href: '/compare/vs-isomorphic-dompurify', label: 'vs isomorphic-dompurify ↗', primary: true },
+        { href: '/docs/api-reference', label: 'api reference' }
+    ]}
+/>
+
+## How Client-Mount Sanitization Works
+
+DOMPurify relies on a real DOM `Window` implementation. Many universal wrappers pull in `jsdom` on the server, which adds tens of megabytes to server bundles and breaks on edge runtimes like Cloudflare Workers.
+
+`@humanspeak/svelte-purify` takes a lighter, edge-native path:
+
+1. **During SSR (`typeof window === 'undefined'`)**: `BrowserDOMPurify` returns an empty string and `SveltePurify` gates rendering behind `onMount`, so server rendering never touches `window` and never injects unsanitized HTML into the SSR response.
+2. **After hydration (`onMount`)**: `SveltePurify` initializes `createDOMPurify(window)`, sanitizes `html` with your `options`, and mounts the sanitized markup along with any `preHtml` / `postHtml` snippets.
+3. **Subsequent updates**: Changing `html`, `options`, or `maxLength` triggers Svelte 5 `$derived` sanitization immediately with no remount flicker.
+
+## When You Need Server-Rendered HTML in the Initial Payload
+
+If your untrusted HTML **must** appear in the initial server-rendered HTML document before JavaScript executes (for example, SEO-critical CMS body copy rendered on Node.js):
+
+- Sanitize the HTML at write time or in `+page.server.ts` using a server-side sanitizer (such as `sanitize-html` on edge/Node or `isomorphic-dompurify` on Node), or
+- Author content in Markdown and render it SSR-natively with [`@humanspeak/svelte-markdown`](https://markdown.svelte.page), which compiles tokens directly into Svelte components during SSR without `jsdom`.
+
+Compare the runtime trade-offs directly in [Svelte Purify vs isomorphic-dompurify](/compare/vs-isomorphic-dompurify) and [Svelte Purify vs sanitize-html](/compare/vs-sanitize-html).
+
+## Preventing Layout Shift
+
+When rendering sanitized content inside a feed or card layout, give the container a sensible `min-height` or skeleton placeholder until mount so the surrounding layout stays stable when `SveltePurify` hydrates.
+
+## See also
+
+- [Svelte Purify vs isomorphic-dompurify](/compare/vs-isomorphic-dompurify) — edge footprint vs Node `jsdom` SSR.
+- [API Reference](/docs/api-reference) — reactive lifecycle and enforced DOMPurify flags.
+- [Security & XSS Defense](/docs/security) — defense-in-depth with CSP and Markdown pipelines.
+- [Interactive Playground](/examples/playground) — test live client sanitization right in the browser.
