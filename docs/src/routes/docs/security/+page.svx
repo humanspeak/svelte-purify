@@ -1,0 +1,64 @@
+---
+title: "Security & XSS Defense"
+description: "How @humanspeak/svelte-purify neutralizes XSS vectors, pairs with Content Security Policy, and complements @humanspeak/svelte-markdown."
+---
+
+<script lang="ts">
+    import { DocHeroCard, getSeoContext } from '@humanspeak/docs-kit'
+
+    const seo = getSeoContext()
+    if (seo) {
+        seo.title = 'Security & XSS Defense | Docs | Svelte Purify'
+        seo.description =
+            'Prevent XSS in Svelte 5 with DOMPurify sanitization, strict Content Security Policy headers, and safe Markdown pipelines.'
+        seo.ogTitle = 'Security & XSS Defense'
+        seo.ogTagline = 'Neutralize scripts, inline handlers, and javascript: URLs in Svelte 5'
+        seo.ogFeatures = ['XSS Neutralization', 'mXSS Protection', 'CSP Defense-in-Depth', 'Safe Markdown']
+        seo.ogSlug = 'docs-security'
+    }
+</script>
+
+<DocHeroCard
+    figNo="FIG-DOC-005"
+    figLabel="SECURITY"
+    slug="docs/security"
+    title="security &"
+    accent="xss defense"
+    tagline="How Svelte Purify neutralizes executable payloads via DOMPurify and fits into a defense-in-depth SvelteKit architecture."
+    ctas={[
+        { href: '/examples/xss-defense', label: 'test live XSS vectors ↗', primary: true },
+        { href: '/compare/vs-raw-html', label: 'vs raw {@html}' }
+    ]}
+/>
+
+## What DOMPurify Neutralizes by Default
+
+Every string passed to `<SveltePurify {html} />` is parsed and cleaned by [DOMPurify](https://github.com/cure53/DOMPurify) inside the browser’s native HTML parser before reaching Svelte’s `{@html}` sink:
+
+- **Executable elements**: `<script>`, `<iframe>`, `<object>`, `<embed>`, `<applet>`, `<base>`, `<meta>`
+- **Inline event handlers**: `onerror`, `onload`, `onclick`, `onmouseover`, `onfocus`, and all `on*` attributes
+- **Dangerous URL schemes**: `javascript:`, `vbscript:`, and unsafe `data:` URIs inside `href`, `src`, and `xlink:href`
+- **Mutation XSS (mXSS)**: Because DOMPurify uses the browser’s real DOM parser rather than regex or a separate string parser, namespace-confusion payloads inside `<svg>` and `<math>` are neutralized consistently with the rendering engine.
+
+Test these payloads interactively in the [XSS Attack Stripping example](/examples/xss-defense).
+
+## Layering with Content Security Policy (CSP)
+
+HTML sanitization is your primary defense against untrusted markup, and SvelteKit’s built-in CSP (`csp: { mode: 'hash' }`) provides a second independent boundary:
+
+1. Sanitize all user-supplied, CMS, API, and LLM-generated HTML with `<SveltePurify {html} />`.
+2. Restrict DOMPurify further with `options={{ USE_PROFILES: { html: true } }}` when SVG/MathML are unnecessary (see [DOMPurify Options](/docs/dompurify-options)).
+3. Enable SvelteKit hash-mode CSP headers so even if another code path accidentally emits an inline script, the browser refuses to execute it.
+
+## Pairing with `@humanspeak/svelte-markdown`
+
+If your input starts as **Markdown** rather than raw HTML, prefer [`@humanspeak/svelte-markdown`](https://markdown.svelte.page), which parses tokens into Svelte components and lets you allow/deny individual HTML tags directly (see the [Svelte Markdown security guide](https://markdown.svelte.page/docs/advanced/security)).
+
+When a Markdown workflow explicitly allows arbitrary user-authored HTML blocks or third-party HTML snippets alongside Markdown, render those raw HTML fragments through `<SveltePurify>` so DOMPurify enforces a strict allowlist. Explore this pattern in the [Markdown + HTML Defense example](/examples/markdown-sanitization).
+
+## See also
+
+- [XSS Attack Stripping example](/examples/xss-defense) — try live script, `onerror`, and `javascript:` payloads.
+- [Safely Rendering Untrusted HTML in Svelte 5](/blog/safely-rendering-html-in-svelte-5) — deep-dive guide on replacing `{@html}` across SvelteKit apps.
+- [Svelte Purify vs Raw `{@html}`](/compare/vs-raw-html) — side-by-side breakdown of why `{@html}` needs a sanitizer.
+- [SSR & Edge Rendering](/docs/ssr-and-hydration) — how client-mount sanitization behaves in SSR and Cloudflare Workers.

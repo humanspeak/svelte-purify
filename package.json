@@ -108,7 +108,7 @@
         "prettier-plugin-sort-json": "^4.2.0",
         "prettier-plugin-svelte": "^4.0.1",
         "publint": "^0.3.21",
-        "svelte": "^5.55.9",
+        "svelte": "^5.57.1",
         "svelte-check": "^4.4.8",
         "typescript": "^6.0.3",
         "typescript-eslint": "^8.60.0",

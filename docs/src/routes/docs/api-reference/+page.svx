@@ -1,0 +1,75 @@
+---
+title: "API Reference"
+description: "Complete props, TypeScript types, and exports for @humanspeak/svelte-purify — SveltePurify component and DOMPurify Config."
+---
+
+<script lang="ts">
+    import { DocHeroCard, getSeoContext } from '@humanspeak/docs-kit'
+
+    const seo = getSeoContext()
+    if (seo) {
+        seo.title = 'API Reference | Docs | Svelte Purify'
+        seo.description =
+            'Complete props, TypeScript types, and module exports for @humanspeak/svelte-purify.'
+        seo.ogTitle = 'API Reference'
+        seo.ogTagline = 'Props, Config types, and exports for SveltePurify'
+        seo.ogFeatures = ['SveltePurify', 'Config Type', 'maxLength', 'preHtml / postHtml']
+        seo.ogSlug = 'docs-api-reference'
+    }
+</script>
+
+<DocHeroCard
+    figNo="FIG-DOC-002"
+    figLabel="API REFERENCE"
+    slug="docs/api-reference"
+    title="api"
+    accent="reference"
+    tagline="Every export, prop, and TypeScript signature exposed by @humanspeak/svelte-purify."
+    ctas={[
+        { href: '/examples/playground', label: 'open live playground ↗', primary: true },
+        { href: '/docs/dompurify-options', label: 'DOMPurify options' }
+    ]}
+/>
+
+## Module Exports
+
+`@humanspeak/svelte-purify` exports one component and one re-exported DOMPurify configuration type:
+
+```ts
+import { SveltePurify, type Config } from '@humanspeak/svelte-purify'
+```
+
+| Export | Kind | Description |
+| --- | --- | --- |
+| `SveltePurify` | Svelte 5 component | Sanitizes `html` via DOMPurify in the browser and renders the safe output. |
+| `Config` | TypeScript type | Re-exported `Config` type from `dompurify` for typing the `options` prop. |
+
+## `SveltePurify` Props
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `html` | `string` | Yes | — | Raw HTML string to sanitize and render. Re-sanitizes reactively whenever `html` changes. |
+| `options` | `Config` | No | `undefined` | DOMPurify configuration object passed to `DOMPurify.sanitize`. `RETURN_DOM` and `RETURN_DOM_FRAGMENT` are enforced `false`. |
+| `maxLength` | `number` | No | `undefined` | Optional character limit sliced on the sanitized HTML string (`sanitize.html.slice(0, maxLength)`). |
+| `preHtml` | `Snippet<[number]>` | No | `undefined` | Svelte 5 snippet rendered immediately before the sanitized HTML; receives the full sanitized character length. |
+| `postHtml` | `Snippet<[number]>` | No | `undefined` | Svelte 5 snippet rendered immediately after the sanitized HTML; receives the full sanitized character length. |
+
+## Reactive Behavior
+
+Internally, `SveltePurify` tracks `html` and `options` with Svelte 5 `$derived` state:
+
+1. On the server (`typeof window === 'undefined'`), sanitization evaluates to an empty string and nothing is rendered until `onMount` completes in the browser.
+2. On the client, `createDOMPurify(window).sanitize(html, { ...options, RETURN_DOM: false, RETURN_DOM_FRAGMENT: false })` runs reactively whenever `html` or `options` updates.
+3. If `maxLength` is set to a truthy number, the sanitized output is sliced with `.slice(0, maxLength)`. Both `preHtml` and `postHtml` still receive the untruncated sanitized length so you can display truncation indicators accurately.
+
+## Enforced Safety Flags
+
+Even if a consumer passes `RETURN_DOM: true` or `RETURN_DOM_FRAGMENT: true` inside `options`, `SveltePurify` explicitly overrides both flags to `false` so Svelte’s `{@html}` sink always receives a sanitized string rather than a DOM node object.
+
+## See also
+
+- [Get Started](/docs) — installation and quick-start examples.
+- [DOMPurify Options](/docs/dompurify-options) — configuring allowlists, forbidden tags, and profiles.
+- [Snippets & Truncation](/docs/snippets-and-truncation) — working with `preHtml`, `postHtml`, and `maxLength`.
+- [SSR & Edge Rendering](/docs/ssr-and-hydration) — why `SveltePurify` mounts on the client with zero `jsdom`.
+- [Svelte Purify vs DOMPurify](/compare/vs-dompurify) — how `<SveltePurify>` compares to wiring `dompurify` directly.

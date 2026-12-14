@@ -1,0 +1,103 @@
+---
+title: "DOMPurify Options"
+description: "Configure ALLOWED_TAGS, ALLOWED_ATTR, FORBID_TAGS, ADD_TAGS, and USE_PROFILES in @humanspeak/svelte-purify."
+---
+
+<script lang="ts">
+    import { DocHeroCard, getSeoContext } from '@humanspeak/docs-kit'
+
+    const seo = getSeoContext()
+    if (seo) {
+        seo.title = 'DOMPurify Options | Docs | Svelte Purify'
+        seo.description =
+            'Tune DOMPurify sanitization policies in Svelte 5 with ALLOWED_TAGS, ALLOWED_ATTR, FORBID_TAGS, ADD_TAGS, and USE_PROFILES.'
+        seo.ogTitle = 'DOMPurify Options'
+        seo.ogTagline = 'Full DOMPurify Config passthrough for fine-grained HTML policies'
+        seo.ogFeatures = ['ALLOWED_TAGS', 'FORBID_TAGS', 'ADD_TAGS', 'USE_PROFILES']
+        seo.ogSlug = 'docs-dompurify-options'
+    }
+</script>
+
+<DocHeroCard
+    figNo="FIG-DOC-003"
+    figLabel="CONFIGURATION"
+    slug="docs/dompurify-options"
+    title="dompurify"
+    accent="options"
+    tagline="Pass any DOMPurify Config directly through the options prop to enforce strict allowlists or targeted overrides."
+    ctas={[
+        { href: '/examples/policy-presets', label: 'try policy presets ↗', primary: true },
+        { href: '/docs/security', label: 'security guide' }
+    ]}
+/>
+
+## Default Policy
+
+With no `options` prop, DOMPurify permits safe HTML, SVG, and MathML elements while stripping executable content (`<script>`, `<iframe>`, `<object>`, `<embed>`, `<form>` actions with unsafe schemes, inline `on*` handlers, and `javascript:` URLs).
+
+## Restricting to an Explicit Allowlist
+
+For comment boxes, bios, or inline descriptions, constrain output to a small set of tags and attributes with `ALLOWED_TAGS` and `ALLOWED_ATTR`:
+
+```svelte
+<script lang="ts">
+    import { SveltePurify, type Config } from '@humanspeak/svelte-purify'
+
+    const options: Config = {
+        ALLOWED_TAGS: ['p', 'b', 'i', 'em', 'strong', 'a', 'code'],
+        ALLOWED_ATTR: ['href', 'title']
+    }
+</script>
+
+<SveltePurify {html} {options} />
+```
+
+## Stripping All Markup (Plain Text Only)
+
+Pass an empty `ALLOWED_TAGS` array to strip every HTML element while keeping readable text content:
+
+```svelte
+<SveltePurify {html} options={{ ALLOWED_TAGS: [] }} />
+```
+
+## Forbidding Specific Tags or Attributes
+
+Keep DOMPurify’s default safe allowlist while excluding specific elements or attributes using `FORBID_TAGS` and `FORBID_ATTR`:
+
+```svelte
+<SveltePurify
+    html="<p>Hello <strong style='color:red'>world</strong></p>"
+    options={{
+        FORBID_TAGS: ['strong', 'img'],
+        FORBID_ATTR: ['style']
+    }}
+/>
+```
+
+## Allowing Extra Tags or Attributes
+
+When your application intentionally permits an element that DOMPurify removes by default (such as `target` on links or sandboxed `<iframe>` embeds from trusted editors), extend the allowlist carefully with `ADD_TAGS` or `ADD_ATTR`:
+
+```svelte
+<SveltePurify
+    html='<a href="https://svelte.page" target="_blank" rel="noopener noreferrer">Svelte Page</a>'
+    options={{ ADD_ATTR: ['target'] }}
+/>
+```
+
+> Avoid enabling `ADD_TAGS: ['iframe']` or `ALLOW_UNKNOWN_PROTOCOLS: true` on untrusted user input unless paired with strict Content Security Policy (`frame-src`) rules.
+
+## Built-in Profiles (`USE_PROFILES`)
+
+Disable SVG and MathML entirely when you only expect standard HTML prose:
+
+```svelte
+<SveltePurify {html} options={{ USE_PROFILES: { html: true } }} />
+```
+
+## See also
+
+- [DOMPurify Policy Presets example](/examples/policy-presets) — toggle allowlists and `FORBID_TAGS` interactively.
+- [API Reference](/docs/api-reference) — full `SveltePurify` prop table and enforced flags.
+- [Security & XSS Defense](/docs/security) — threat modeling, URL validation, and CSP headers.
+- [Svelte Purify vs sanitize-html](/compare/vs-sanitize-html) — comparing DOMPurify config against `sanitize-html` allowlists.
