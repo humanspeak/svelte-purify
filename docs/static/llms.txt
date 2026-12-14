@@ -1,0 +1,121 @@
+# Svelte Purify
+
+> Safe HTML sanitization and rendering for Svelte 5 powered by DOMPurify — reactive, SSR-safe, TypeScript-typed, and configurable with full DOMPurify options and Svelte 5 snippet hooks.
+
+- Package: `@humanspeak/svelte-purify` (https://www.npmjs.com/package/@humanspeak/svelte-purify)
+- Interactive Playground: https://purify.svelte.page/
+- Documentation: https://purify.svelte.page/docs
+- GitHub: https://github.com/humanspeak/svelte-purify
+- Svelte Markdown Security Guide: https://markdown.svelte.page/docs/advanced/security
+- All Humanspeak Svelte Libraries: https://svelte.page
+
+## Installation
+
+```bash
+pnpm add @humanspeak/svelte-purify
+# or
+npm install @humanspeak/svelte-purify
+# or
+yarn add @humanspeak/svelte-purify
+```
+
+Requires Svelte 5 (`svelte >= 5.0.0`).
+
+## Exports
+
+```ts
+import { SveltePurify, type Config } from '@humanspeak/svelte-purify'
+```
+
+- `SveltePurify`: Svelte 5 component that sanitizes raw HTML with DOMPurify and renders it safely in the browser.
+- `Config`: Re-exported TypeScript configuration type from `dompurify`.
+
+## Quick Start
+
+```svelte
+<script lang="ts">
+    import { SveltePurify } from '@humanspeak/svelte-purify'
+
+    let html = $state(
+        '<p>Hello <strong>world</strong><script>alert(1)</script><a href="javascript:alert(1)">link</a></p>'
+    )
+</script>
+
+<SveltePurify {html} />
+```
+
+`SveltePurify` reacts automatically via Svelte 5 `$derived` runes whenever `html` or `options` changes.
+
+## Props
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `html` | `string` | Yes | — | Raw HTML string to sanitize and render. |
+| `options` | `Config` (`dompurify`) | No | `undefined` | DOMPurify configuration options passed directly to `DOMPurify.sanitize`. `RETURN_DOM` and `RETURN_DOM_FRAGMENT` are always forced to `false` so output is guaranteed to be a string. |
+| `maxLength` | `number` | No | `undefined` | When truthy, slices the sanitized HTML string to at most `maxLength` characters (`sanitized.slice(0, maxLength)`). |
+| `preHtml` | `Snippet<[number]>` | No | `undefined` | Svelte 5 snippet rendered immediately before the sanitized HTML; receives the full sanitized HTML string length (before `maxLength` slicing). |
+| `postHtml` | `Snippet<[number]>` | No | `undefined` | Svelte 5 snippet rendered immediately after the sanitized HTML; receives the full sanitized HTML string length (before `maxLength` slicing). |
+
+## DOMPurify Configuration & Policy Patterns
+
+Pass any `dompurify` `Config` object through the `options` prop:
+
+```svelte
+<script lang="ts">
+    import { SveltePurify, type Config } from '@humanspeak/svelte-purify'
+
+    const strictInlinePolicy: Config = {
+        ALLOWED_TAGS: ['b', 'i', 'em', 'strong', 'a', 'code'],
+        ALLOWED_ATTR: ['href', 'title']
+    }
+
+    const html = '<p onclick="evil()"><strong>Safe</strong> <a href="javascript:alert(1)">bad</a></p>'
+</script>
+
+<SveltePurify {html} options={strictInlinePolicy} />
+```
+
+Common DOMPurify options:
+
+- `ALLOWED_TAGS` / `ALLOWED_ATTR`: Strict allowlists that discard everything else.
+- `FORBID_TAGS` / `FORBID_ATTR`: Explicitly remove specific tags or attributes (for example `{ FORBID_TAGS: ['strong', 'style'] }`).
+- `ADD_TAGS` / `ADD_ATTR`: Opt specific elements or attributes back into the default allowlist (for example `{ ADD_TAGS: ['iframe'] }` — audit carefully before enabling).
+
+## Render Hooks (`preHtml` & `postHtml`)
+
+Use Svelte 5 snippets to render UI before or after the sanitized HTML. Both snippets receive the length of the full sanitized HTML string:
+
+```svelte
+<script lang="ts">
+    import { SveltePurify } from '@humanspeak/svelte-purify'
+
+    const html = '<p><strong>Hello</strong> world from user content.</p>'
+    const limit = 120
+</script>
+
+<SveltePurify {html} maxLength={limit}>
+    {#snippet preHtml(length)}
+        <div class="meta">Sanitized HTML: {length} chars</div>
+    {/snippet}
+
+    {#snippet postHtml(length)}
+        {#if length > limit}
+            <p class="notice">Output truncated to {limit} characters.</p>
+        {/if}
+    {/snippet}
+</SveltePurify>
+```
+
+## SSR Behavior & Security Best Practices
+
+- **SSR-safe by default**: `SveltePurify` checks `typeof window !== 'undefined'` and waits for `onMount` before rendering sanitized HTML, so it never throws on Node.js, Cloudflare Workers, or other edge runtimes where `window` does not exist.
+- **No raw `{@html}` on untrusted input**: Always pass user-supplied HTML through `<SveltePurify>` rather than interpolating raw strings into `{@html}`.
+- **Keep allowlists tight**: Prefer `ALLOWED_TAGS` and `ALLOWED_ATTR` over broad `ADD_TAGS` expansions like `iframe` or `script`.
+- **Sanitizing rendered Markdown**: When rendering Markdown alongside untrusted HTML in Svelte 5, see the Svelte Markdown security guide at https://markdown.svelte.page/docs/advanced/security.
+
+## Related Links
+
+- [Interactive HTML Sanitization Playground](https://purify.svelte.page/): Live side-by-side HTML editor and DOMPurify output preview.
+- [Svelte Purify Documentation](https://purify.svelte.page/docs): Full guide, API reference, and security patterns.
+- [Svelte Markdown Security Guide](https://markdown.svelte.page/docs/advanced/security): Security guidance for rendering and sanitizing Markdown in Svelte 5.
+- [svelte.page](https://svelte.page): All Humanspeak open-source Svelte 5 component libraries.

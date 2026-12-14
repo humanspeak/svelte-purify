@@ -4,33 +4,45 @@
     import { page } from '$app/state'
 
     const { children } = $props()
-    const imageLocation = `${page.url.origin}/`
+    const imageLocation = $derived(`${page.url.origin}/`)
+    const canonicalUrl = $derived(
+        `https://purify.svelte.page${page.url.pathname === '/' ? '' : page.url.pathname}`
+    )
+    const isDocsRoute = $derived(page.url.pathname.startsWith('/docs'))
 </script>
 
 <svelte:head>
-    <title>Svelte Purify · Safe HTML rendering for Svelte 5 powered by DOMPurify</title>
-    <meta
-        name="description"
-        content="Safe HTML rendering for Svelte powered by DOMPurify. SSR-ready, browser-only entry, and edge-friendly options. XSS protection with a tiny, runes-friendly Svelte 5 wrapper."
-    />
+    {#if !isDocsRoute}
+        <title>Svelte Purify · Safe HTML rendering for Svelte 5 powered by DOMPurify</title>
+        <meta
+            name="description"
+            content="Safe HTML rendering for Svelte powered by DOMPurify. SSR-ready, browser-only entry, and edge-friendly options. XSS protection with a tiny, runes-friendly Svelte 5 wrapper."
+        />
 
-    <!-- Open Graph / Social Media -->
-    <meta property="og:title" content="Svelte Purify · Safe HTML rendering powered by DOMPurify" />
-    <meta
-        property="og:description"
-        content="A tiny, friendly HTML sanitizer for Svelte 5. Strips scripts, unsafe URLs, and sneaky attributes via DOMPurify — SSR-ready, edge-friendly, full TypeScript."
-    />
+        <!-- Open Graph / Social Media -->
+        <meta
+            property="og:title"
+            content="Svelte Purify · Safe HTML rendering powered by DOMPurify"
+        />
+        <meta
+            property="og:description"
+            content="A tiny, friendly HTML sanitizer for Svelte 5. Strips scripts, unsafe URLs, and sneaky attributes via DOMPurify — SSR-ready, edge-friendly, full TypeScript."
+        />
+
+        <!-- Twitter -->
+        <meta name="twitter:title" content="Svelte Purify · Safe HTML for Svelte 5" />
+        <meta
+            name="twitter:description"
+            content="DOMPurify-powered HTML sanitization for Svelte 5. SSR-ready, edge-friendly, XSS-safe, and runes-friendly."
+        />
+        <link rel="canonical" href={canonicalUrl} />
+    {/if}
+
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://purify.svelte.page" />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content="{imageLocation}svelte-purify-opengraph.png" />
 
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Svelte Purify · Safe HTML for Svelte 5" />
-    <meta
-        name="twitter:description"
-        content="DOMPurify-powered HTML sanitization for Svelte 5. SSR-ready, edge-friendly, XSS-safe, and runes-friendly."
-    />
     <meta name="twitter:image" content="{imageLocation}svelte-purify-twitter.png" />
 
     <!-- Keywords -->
@@ -42,7 +54,6 @@
     <!-- Additional Meta -->
     <meta name="author" content="Humanspeak, Inc." />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://purify.svelte.page" />
 
     <!-- JSON-LD structured data -->
     <script type="application/ld+json">

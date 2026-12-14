@@ -49,14 +49,14 @@
                             <div class="flex w-full gap-2">
                                 {#if mode.current === 'dark'}
                                     <img
-                                        src="./humanspeak-dark.svg"
+                                        src="/humanspeak-dark.svg"
                                         alt="humanspeak logo"
                                         class="h-5"
                                     />
                                 {:else}
-                                    <img src="./humanspeak.svg" alt="humanspeak logo" class="h-5" />
+                                    <img src="/humanspeak.svg" alt="humanspeak logo" class="h-5" />
                                 {/if}
-                                <span>/virtual-list</span>
+                                <span>/purify</span>
                             </div>
                         </a>
                     {/snippet}
