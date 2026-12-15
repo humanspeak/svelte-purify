@@ -79,3 +79,7 @@ Per-example markdown mirrors: https://purify.svelte.page/examples/<slug>.md
 - [isomorphic-dompurify](https://purify.svelte.page/compare/vs-isomorphic-dompurify.md): https://purify.svelte.page/compare/vs-isomorphic-dompurify
 - [sanitize-html](https://purify.svelte.page/compare/vs-sanitize-html.md): https://purify.svelte.page/compare/vs-sanitize-html
 - [Raw {@html}](https://purify.svelte.page/compare/vs-raw-html.md): https://purify.svelte.page/compare/vs-raw-html
+
+## Blog
+
+- [Safely Rendering Untrusted HTML in Svelte 5 Without XSS](https://purify.svelte.page/blog/safely-rendering-html-in-svelte-5.md): https://purify.svelte.page/blog/safely-rendering-html-in-svelte-5

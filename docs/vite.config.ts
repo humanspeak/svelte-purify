@@ -1,20 +1,10 @@
-import { rehypeKeepCase } from '@humanspeak/docs-kit/mdsvex'
-import {
-    demoManifestPlugin,
-    docMirrorsPlugin,
-    exampleMirrorsPlugin,
-    indexNowPlugin,
-    llmsFullPlugin,
-    llmsPlugin,
-    sitemapManifestPlugin,
-    socialCardsPlugin
-} from '@humanspeak/docs-kit/vite'
+import { docsKitRehypePlugins } from '@humanspeak/docs-kit/mdsvex'
+import { docsKitVitePlugins } from '@humanspeak/docs-kit/vite'
 import { svelteMotionOptimize } from '@humanspeak/svelte-motion/vite'
 import adapter from '@sveltejs/adapter-cloudflare'
 import { sveltekit } from '@sveltejs/kit/vite'
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte'
 import tailwindcss from '@tailwindcss/vite'
-import GithubSlugger from 'github-slugger'
 import { mdsvex } from 'mdsvex'
 import { createHighlighter } from 'shiki'
 import { defineConfig } from 'vitest/config'
@@ -37,106 +27,57 @@ const highlighter = await createHighlighter({
     langs: ['javascript', 'typescript', 'svelte', 'html', 'css', 'json', 'bash', 'shell']
 })
 
-type HastNode = {
-    type?: string
-    tagName?: string
-    value?: string
-    properties?: Record<string, unknown>
-    children?: HastNode[]
-}
-
-const HEADING_TAGS = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6'])
-
-function extractNodeText(node: HastNode): string {
-    if (node.type === 'text' && typeof node.value === 'string') return node.value
-    if (!Array.isArray(node.children)) return ''
-    return node.children.map(extractNodeText).join('')
-}
-
-function rehypeHeadingIds() {
-    return (tree: HastNode) => {
-        const slugger = new GithubSlugger()
-        const visit = (node: HastNode) => {
-            if (node.type === 'element' && node.tagName && HEADING_TAGS.has(node.tagName)) {
-                node.properties ??= {}
-                if (!node.properties.id) {
-                    const text = extractNodeText(node).trim()
-                    if (text) node.properties.id = slugger.slug(text)
-                }
-            }
-            if (Array.isArray(node.children)) {
-                for (const child of node.children) visit(child)
-            }
-        }
-        visit(tree)
-    }
-}
-
 export default defineConfig({
     plugins: [
-        sitemapManifestPlugin({
-            blogDir: false,
-            extraPages: competitors.map((competitor) => ({
-                route: `/compare/${competitor.slug}`,
-                source: 'src/lib/compare-data.ts'
-            }))
-        }),
-        demoManifestPlugin({ split: true }),
-        process.env.VITEST !== 'true' && docMirrorsPlugin({ siteUrl: docsConfig.url }),
-        exampleMirrorsPlugin({
-            siteUrl: docsConfig.url,
-            sourceBaseUrl: 'https://github.com/humanspeak/svelte-purify/blob/main/docs'
-        }),
-        llmsPlugin({
-            siteUrl: docsConfig.url,
-            pkgName: docsConfig.name,
-            description: docsConfig.description,
-            prepend: 'llms-positioning.md',
-            comparisons: { ours, competitors }
-        }),
-        process.env.VITEST !== 'true' &&
-            llmsFullPlugin({
-                siteUrl: docsConfig.url,
-                pkgName: docsConfig.name,
-                prepend: 'llms-positioning.md'
-            }),
-        socialCardsPlugin({
-            npmPackage: docsConfig.npmPackage,
-            defaultTitle: docsConfig.name,
-            defaultDescription:
-                'Safe HTML rendering for Svelte 5 powered by DOMPurify — XSS defense, full Config passthrough, truncation, and snippet hooks.',
-            defaultFeatures: docsConfig.defaultFeatures,
-            extraPages: [
-                {
-                    ogSlug: 'blog',
-                    ogTitle: 'Svelte Purify Blog',
-                    ogTagline: 'XSS defense and safe HTML patterns for Svelte 5.',
-                    ogFeatures: ['Svelte 5', 'DOMPurify', 'XSS Defense', 'SSR-Safe']
-                },
-                {
-                    ogSlug: 'blog-safely-rendering-html-in-svelte-5',
-                    ogTitle: 'Safely Rendering HTML in Svelte 5',
-                    ogTagline: 'Replace raw {@html} with DOMPurify sanitization in SvelteKit.',
-                    ogFeatures: ['Svelte 5', 'XSS Defense', 'DOMPurify', 'Edge-Safe']
-                },
-                {
-                    ogSlug: 'compare',
-                    ogTitle: `${docsConfig.name} vs Alternatives`,
-                    ogTagline: 'Honest, side-by-side HTML sanitizer comparisons.',
-                    ogFeatures: compareSocialFeatures
-                },
-                ...competitors.map((competitor) => ({
-                    ogSlug: `compare-${competitor.slug}`,
-                    ogTitle: `vs ${competitor.name}`,
-                    ogTagline: competitor.tagline,
-                    ogFeatures: compareSocialFeatures
+        ...docsKitVitePlugins({
+            config: docsConfig,
+            comparisons: { ours, competitors },
+            sitemap: {
+                extraPages: competitors.map((competitor) => ({
+                    route: `/compare/${competitor.slug}`,
+                    source: 'src/lib/compare-data.ts'
                 }))
-            ]
-        }),
-        indexNowPlugin({
-            siteUrl: docsConfig.url,
-            key: indexNowKey,
-            productionMode: 'indexnow'
+            },
+            exampleMirrors: {
+                sourceBaseUrl: 'https://github.com/humanspeak/svelte-purify/blob/main/docs'
+            },
+            llms: {
+                prepend: 'llms-positioning.md'
+            },
+            socialCards: {
+                defaultDescription:
+                    'Safe HTML rendering for Svelte 5 powered by DOMPurify — XSS defense, full Config passthrough, truncation, and snippet hooks.',
+                extraPages: [
+                    {
+                        ogSlug: 'blog',
+                        ogTitle: 'Svelte Purify Blog',
+                        ogTagline: 'XSS defense and safe HTML patterns for Svelte 5.',
+                        ogFeatures: ['Svelte 5', 'DOMPurify', 'XSS Defense', 'SSR-Safe']
+                    },
+                    {
+                        ogSlug: 'blog-safely-rendering-html-in-svelte-5',
+                        ogTitle: 'Safely Rendering HTML in Svelte 5',
+                        ogTagline: 'Replace raw {@html} with DOMPurify sanitization in SvelteKit.',
+                        ogFeatures: ['Svelte 5', 'XSS Defense', 'DOMPurify', 'Edge-Safe']
+                    },
+                    {
+                        ogSlug: 'compare',
+                        ogTitle: `${docsConfig.name} vs Alternatives`,
+                        ogTagline: 'Honest, side-by-side HTML sanitizer comparisons.',
+                        ogFeatures: compareSocialFeatures
+                    },
+                    ...competitors.map((competitor) => ({
+                        ogSlug: `compare-${competitor.slug}`,
+                        ogTitle: `vs ${competitor.name}`,
+                        ogTagline: competitor.tagline,
+                        ogFeatures: compareSocialFeatures
+                    }))
+                ]
+            },
+            indexNow: {
+                key: indexNowKey,
+                productionMode: 'indexnow'
+            }
         }),
         svelteMotionOptimize(),
         tailwindcss(),
@@ -144,7 +85,7 @@ export default defineConfig({
             preprocess: [
                 vitePreprocess(),
                 mdsvex({
-                    rehypePlugins: [rehypeKeepCase, rehypeHeadingIds],
+                    rehypePlugins: [...docsKitRehypePlugins],
                     highlight: {
                         highlighter: async (code, lang, meta = '') => {
                             lang ??= 'text'
