@@ -52,3 +52,6 @@ static/compare/
 .dev.vars*
 !.dev.vars.example
 .claude/
+
+# Generated Markdown mirrors of published blog posts
+/static/blog/*.md

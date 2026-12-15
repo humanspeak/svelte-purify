@@ -1,4 +1,4 @@
-import type { Breadcrumb, NavItem, NavSection, PagerItem } from '@humanspeak/docs-kit'
+import type { Breadcrumb, NavItem, NavSection } from '@humanspeak/docs-kit'
 import BookOpen from '@lucide/svelte/icons/book-open'
 import Code from '@lucide/svelte/icons/code'
 import Cpu from '@lucide/svelte/icons/cpu'
@@ -48,13 +48,6 @@ export const docsSections: NavSection[] = [
         ]
     }
 ]
-
-export const docsPagerItems: PagerItem[] = docsSections.flatMap((section) =>
-    section.items.map((item) => ({
-        href: item.href,
-        label: `${item.title}.`
-    }))
-)
 
 export const purifyLoveAndRespect: NavItem[] = [
     {
