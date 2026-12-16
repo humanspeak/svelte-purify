@@ -116,7 +116,7 @@ importers:
         version: 5.3.1
       '@humanspeak/docs-kit':
         specifier: github:humanspeak/docs-kit#2026.12.2
-        version: https://codeload.github.com/humanspeak/docs-kit/tar.gz/31bbb52b7b9b263750e29be1e222a95acc16863e(71a2edfd8cdf25537d0743e14380554c)
+        version: https://codeload.github.com/humanspeak/docs-kit/tar.gz/31bbb52b7b9b263750e29be1e222a95acc16863e(@cloudflare/workers-types@4.20260702.1)(@humanspeak/svelte-markdown@1.9.5(shiki@4.1.0)(svelte@5.57.2(@typescript-eslint/types@8.60.0)))(@humanspeak/svelte-motion@2.5.1(svelte@5.57.2(@typescript-eslint/types@8.60.0)))(@lucide/svelte@1.16.0(svelte@5.57.2(@typescript-eslint/types@8.60.0)))(@sveltejs/kit@3.1.0(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@7.1.2(svelte@5.57.2(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(svelte@5.57.2(@typescript-eslint/types@8.60.0))(typescript@6.0.3)(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(mode-watcher@1.1.0(svelte@5.57.2(@typescript-eslint/types@8.60.0)))(rollup@4.52.5)(svelte@5.57.2(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3))(wrangler@4.148.0(@cloudflare/workers-types@4.20260702.1)(@types/node@25.9.1))(zod@4.4.3)
       '@humanspeak/svelte-markdown':
         specifier: ^1.8.7
         version: 1.9.5(shiki@4.1.0)(svelte@5.57.2(@typescript-eslint/types@8.60.0))
@@ -657,16 +657,9 @@ packages:
       '@humanspeak/svelte-markdown': '>=1.0.0'
       '@humanspeak/svelte-motion': '>=0.1.0'
       '@lucide/svelte': '>=0.400.0'
-      '@sentry/sveltekit': '>=10.0.0'
       '@sveltejs/kit': ^3.0.0
       mode-watcher: ^1.0.0
-      shiki: '>=3.0.0'
       svelte: ^5.0.0
-    peerDependenciesMeta:
-      '@sentry/sveltekit':
-        optional: true
-      shiki:
-        optional: true
 
   '@humanspeak/memory-cache@1.2.0':
     resolution: {integrity: sha512-im7GIIpgjdD6Fx68xCeiXw3XiDv30/WMRAaodMm+ep0ptYfEUd0cdNeTAylHGIRTJIeByKFHdTmPjAktyDM/JQ==}
@@ -2055,8 +2048,8 @@ packages:
   core-js@3.50.0:
     resolution: {integrity: sha512-BRWgOLKkFeCgRudR6zrs8p9XJZcE14grzKMMssoYrk6krtuEZ7MTKPIY5RzOnqsEKIR9kst7wNzphttraT+Yqw==}
 
-  cross-spawn@7.0.6:
-    resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
+  cross-spawn@7.1.2:
+    resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
     engines: {node: '>= 8'}
 
   css-background-parser@0.1.0:
@@ -4237,8 +4230,8 @@ snapshots:
       '@humanfs/core': 0.19.1
       '@humanwhocodes/retry': 0.4.3
 
-  '@humanspeak/docs-kit@https://codeload.github.com/humanspeak/docs-kit/tar.gz/31bbb52b7b9b263750e29be1e222a95acc16863e(71a2edfd8cdf25537d0743e14380554c)':
-    dependencies:
+  ? '@humanspeak/docs-kit@https://codeload.github.com/humanspeak/docs-kit/tar.gz/31bbb52b7b9b263750e29be1e222a95acc16863e(@cloudflare/workers-types@4.20260702.1)(@humanspeak/svelte-markdown@1.9.5(shiki@4.1.0)(svelte@5.57.2(@typescript-eslint/types@8.60.0)))(@humanspeak/svelte-motion@2.5.1(svelte@5.57.2(@typescript-eslint/types@8.60.0)))(@lucide/svelte@1.16.0(svelte@5.57.2(@typescript-eslint/types@8.60.0)))(@sveltejs/kit@3.1.0(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@7.1.2(svelte@5.57.2(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(svelte@5.57.2(@typescript-eslint/types@8.60.0))(typescript@6.0.3)(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(mode-watcher@1.1.0(svelte@5.57.2(@typescript-eslint/types@8.60.0)))(rollup@4.52.5)(svelte@5.57.2(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3))(wrangler@4.148.0(@cloudflare/workers-types@4.20260702.1)(@types/node@25.9.1))(zod@4.4.3)'
+  : dependencies:
       '@humanspeak/svelte-markdown': 1.9.5(shiki@4.1.0)(svelte@5.57.2(@typescript-eslint/types@8.60.0))
       '@humanspeak/svelte-motion': 2.5.1(svelte@5.57.2(@typescript-eslint/types@8.60.0))
       '@humanspeak/svelte-satori-fix': 0.0.6(svelte@5.57.2(@typescript-eslint/types@8.60.0))
@@ -4255,6 +4248,11 @@ snapshots:
       '@sentry/sveltekit': 11.9.0(@cloudflare/workers-types@4.20260702.1)(@sveltejs/kit@3.1.0(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@7.1.2(svelte@5.57.2(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(svelte@5.57.2(@typescript-eslint/types@8.60.0))(typescript@6.0.3)(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(rollup@4.52.5)(svelte@5.57.2(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3))(wrangler@4.148.0(@cloudflare/workers-types@4.20260702.1)(@types/node@25.9.1))
       shiki: 4.1.0
     transitivePeerDependencies:
+      - '@cloudflare/workers-types'
+      - rollup
+      - vite
+      - webpack
+      - wrangler
       - zod
 
   '@humanspeak/memory-cache@1.2.0': {}
@@ -5473,7 +5471,7 @@ snapshots:
 
   core-js@3.50.0: {}
 
-  cross-spawn@7.0.6:
+  cross-spawn@7.1.2:
     dependencies:
       path-key: 3.1.1
       shebang-command: 2.0.0
@@ -5847,7 +5845,7 @@ snapshots:
       '@humanwhocodes/retry': 0.4.3
       '@types/estree': 1.0.9
       ajv: 6.15.0
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       debug: 4.4.3(supports-color@10.2.2)
       escape-string-regexp: 4.0.0
       eslint-scope: 9.1.2
