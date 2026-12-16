@@ -115,8 +115,8 @@ importers:
         specifier: ^5.3.0
         version: 5.3.1
       '@humanspeak/docs-kit':
-        specifier: github:humanspeak/docs-kit#26c53890e79a0158644187aac4efe71c70e7c1b6
-        version: https://codeload.github.com/humanspeak/docs-kit/tar.gz/26c53890e79a0158644187aac4efe71c70e7c1b6(f5e4ba395fe2bea6616d511516083c6a)
+        specifier: github:humanspeak/docs-kit#2026.12.2
+        version: https://codeload.github.com/humanspeak/docs-kit/tar.gz/31bbb52b7b9b263750e29be1e222a95acc16863e(71a2edfd8cdf25537d0743e14380554c)
       '@humanspeak/svelte-markdown':
         specifier: ^1.8.7
         version: 1.9.5(shiki@4.1.0)(svelte@5.57.2(@typescript-eslint/types@8.60.0))
@@ -630,20 +630,11 @@ packages:
   '@floating-ui/core@1.7.3':
     resolution: {integrity: sha512-sGnvb5dmrJaKEZ+LDIpguvdX3bDlEllmv4/ClQ9awcmCZrlx5jQyyMWFM5kBI+EyNOCDDiKk8il0zeuX3Zlg/w==}
 
-  '@floating-ui/core@1.8.0':
-    resolution: {integrity: sha512-0CIZ5itps/8x7BG8dEIhs53BvCUH2PCoogtakwRTut+Arm58sJooJ0AuZhLw2HJYIR5cMLNPBSS728sPho2khQ==}
-
   '@floating-ui/dom@1.7.4':
     resolution: {integrity: sha512-OOchDgh4F2CchOX94cRVqhvy7b3AFb+/rQXyswmzmGakRfkMgoWVjfnLWkRirfLEfuD4ysVW16eXzwt3jHIzKA==}
 
-  '@floating-ui/dom@1.8.0':
-    resolution: {integrity: sha512-yXSrzeHZBTZadLOlfyhCkJHNeLJnHRnRInwdZ40L7ZiaAtrBwoYlsDrX3v5zB1Utk7CLfzcOVnVVWoXEky7Ceg==}
-
   '@floating-ui/utils@0.2.10':
     resolution: {integrity: sha512-aGTxbpbg8/b5JfU1HXSrbH3wXZuLPJcNEcZQFMxLs3oSzgtVu6nFPkbbGGUvBcUjKV2YyB9Wxxabo+HEH9tcRQ==}
-
-  '@floating-ui/utils@0.2.12':
-    resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
   '@fontsource-variable/inter@5.3.2':
     resolution: {integrity: sha512-uCZvVMkXSHx/ZIfx4ahVFFH1iyI+Lm2utPI5X12NXXfoAjWBm50tC6N9clm5vBrAl0Fm0sa5Vrnr1qYGcEs67A==}
@@ -659,8 +650,8 @@ packages:
     resolution: {integrity: sha512-/zUx+yOsIrG4Y43Eh2peDeKCxlRt/gET6aHfaKpuq267qXdYDFViVHfMaLyygZOnl0kGWxFIgsBy8QFuTLUXEQ==}
     engines: {node: '>=18.18.0'}
 
-  '@humanspeak/docs-kit@https://codeload.github.com/humanspeak/docs-kit/tar.gz/26c53890e79a0158644187aac4efe71c70e7c1b6':
-    resolution: {gitHosted: true, integrity: sha512-IwMQ9WzCzK6zsSoUVopNeeb0qeHxVrGdbc/QiRYbRsMltdmx0TrYjMsjG5CtlSO0cqRnuiSC9SGPjaNzqyGhbQ==, tarball: https://codeload.github.com/humanspeak/docs-kit/tar.gz/26c53890e79a0158644187aac4efe71c70e7c1b6}
+  '@humanspeak/docs-kit@https://codeload.github.com/humanspeak/docs-kit/tar.gz/31bbb52b7b9b263750e29be1e222a95acc16863e':
+    resolution: {gitHosted: true, integrity: sha512-x5YHXWZ3INd4ZwaQiqjmnFuqvUfofdkrmb6NfxuAWoPuuFQQRoJ/c8W2W3rUrpTQr7EW+w3o6YmcnYPX5GYNxQ==, tarball: https://codeload.github.com/humanspeak/docs-kit/tar.gz/31bbb52b7b9b263750e29be1e222a95acc16863e}
     version: 0.0.0
     peerDependencies:
       '@humanspeak/svelte-markdown': '>=1.0.0'
@@ -1965,13 +1956,6 @@ packages:
 
   bits-ui@2.18.1:
     resolution: {integrity: sha512-KkemzKFH4T3gt3H+P86JcnAWExjByv/6vlwjm/BoCwTPHu03yiCdxbghdJLvFReQTe0acCAiRcKfmixxD6XvlA==}
-    engines: {node: '>=20'}
-    peerDependencies:
-      '@internationalized/date': ^3.8.1
-      svelte: ^5.33.0
-
-  bits-ui@2.24.1:
-    resolution: {integrity: sha512-K6ELwdhmiI3Xyk+hsOl1TjCLjxXYAyLihb2awDSk/proa88SPBJeXgfSiXrRwySbKnMEZVTWhihUVT0rjokC6A==}
     engines: {node: '>=20'}
     peerDependencies:
       '@internationalized/date': ^3.8.1
@@ -3561,12 +3545,6 @@ packages:
     peerDependencies:
       svelte: ^5.30.2
 
-  svelte-toolbelt@0.10.7:
-    resolution: {integrity: sha512-gjuUVEEpo38UJCeI1ssE3NxG31tYENczPTcTGTXf4338qAQNdR9I1oAEbQY0KQFmbdUojNIhHuRNix7ThwFNxQ==}
-    engines: {node: '>=18', pnpm: '>=8.7.0'}
-    peerDependencies:
-      svelte: ^5.30.2
-
   svelte-toolbelt@0.7.1:
     resolution: {integrity: sha512-HcBOcR17Vx9bjaOceUvxkY3nGmbBmCBBbuWLLEWO6jtmWH8f/QoWmbyUfQZrpDINH39en1b8mptfPQT9VKQ1xQ==}
     engines: {node: '>=18', pnpm: '>=8.7.0'}
@@ -3589,14 +3567,8 @@ packages:
   tabbable@6.3.0:
     resolution: {integrity: sha512-EIHvdY5bPLuWForiR/AN2Bxngzpuwn1is4asboytXtpTgsArc+WmSJKVLlhdh71u7jFcryDqB2A8lQvj78MkyQ==}
 
-  tabbable@6.5.3:
-    resolution: {integrity: sha512-j4SIctxVKG30ZFqT+NETm1f6NS5fiE6WGCXvwvwnUTKB1GptoRzY1oHbBroG2B7aAalbCOVwXZouUXqgbwnEAQ==}
-
   tailwind-merge@3.6.0:
     resolution: {integrity: sha512-uxL7qAVQriqRQPAyK3pj66VqskWqoZ37PW94jwOTwNfq/z9oyu1V+eqrZqtR2+fCiXdYOZe/Modt8GtvqNzu+w==}
-
-  tailwind-merge@3.7.3:
-    resolution: {integrity: sha512-mso1nJGehpi+6B8vjy21KqSBRiH07O2gTohSaf7TjbNTYRtT8CHqKJ+6IykDEhfE8e1UpKX7Cx5WjL3QI7jbrQ==}
 
   tailwind-variants@3.2.2:
     resolution: {integrity: sha512-Mi4kHeMTLvKlM98XPnK+7HoBPmf4gygdFmqQPaDivc3DpYS6aIY6KiG/PgThrGvii5YZJqRsPz0aPyhoFzmZgg==}
@@ -4247,23 +4219,12 @@ snapshots:
     dependencies:
       '@floating-ui/utils': 0.2.10
 
-  '@floating-ui/core@1.8.0':
-    dependencies:
-      '@floating-ui/utils': 0.2.12
-
   '@floating-ui/dom@1.7.4':
     dependencies:
       '@floating-ui/core': 1.7.3
       '@floating-ui/utils': 0.2.10
 
-  '@floating-ui/dom@1.8.0':
-    dependencies:
-      '@floating-ui/core': 1.8.0
-      '@floating-ui/utils': 0.2.12
-
   '@floating-ui/utils@0.2.10': {}
-
-  '@floating-ui/utils@0.2.12': {}
 
   '@fontsource-variable/inter@5.3.2': {}
 
@@ -4276,7 +4237,7 @@ snapshots:
       '@humanfs/core': 0.19.1
       '@humanwhocodes/retry': 0.4.3
 
-  '@humanspeak/docs-kit@https://codeload.github.com/humanspeak/docs-kit/tar.gz/26c53890e79a0158644187aac4efe71c70e7c1b6(f5e4ba395fe2bea6616d511516083c6a)':
+  '@humanspeak/docs-kit@https://codeload.github.com/humanspeak/docs-kit/tar.gz/31bbb52b7b9b263750e29be1e222a95acc16863e(71a2edfd8cdf25537d0743e14380554c)':
     dependencies:
       '@humanspeak/svelte-markdown': 1.9.5(shiki@4.1.0)(svelte@5.57.2(@typescript-eslint/types@8.60.0))
       '@humanspeak/svelte-motion': 2.5.1(svelte@5.57.2(@typescript-eslint/types@8.60.0))
@@ -4284,20 +4245,16 @@ snapshots:
       '@lucide/svelte': 1.16.0(svelte@5.57.2(@typescript-eslint/types@8.60.0))
       '@resvg/resvg-js': 2.6.2
       '@sveltejs/kit': 3.1.0(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@7.1.2(svelte@5.57.2(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(svelte@5.57.2(@typescript-eslint/types@8.60.0))(typescript@6.0.3)(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3))
-      bits-ui: 2.24.1(@internationalized/date@3.12.1)(@sveltejs/kit@3.1.0(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@7.1.2(svelte@5.57.2(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(svelte@5.57.2(@typescript-eslint/types@8.60.0))(typescript@6.0.3)(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(svelte@5.57.2(@typescript-eslint/types@8.60.0))
-      clsx: 2.1.1
       github-slugger: 2.0.0
       mode-watcher: 1.1.0(svelte@5.57.2(@typescript-eslint/types@8.60.0))
       runed: 0.37.1(@sveltejs/kit@3.1.0(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@7.1.2(svelte@5.57.2(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(svelte@5.57.2(@typescript-eslint/types@8.60.0))(typescript@6.0.3)(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(svelte@5.57.2(@typescript-eslint/types@8.60.0))(zod@4.4.3)
       satori: 0.26.0
       satori-html: 0.3.2
       svelte: 5.57.2(@typescript-eslint/types@8.60.0)
-      tailwind-merge: 3.7.3
     optionalDependencies:
       '@sentry/sveltekit': 11.9.0(@cloudflare/workers-types@4.20260702.1)(@sveltejs/kit@3.1.0(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@7.1.2(svelte@5.57.2(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(svelte@5.57.2(@typescript-eslint/types@8.60.0))(typescript@6.0.3)(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(rollup@4.52.5)(svelte@5.57.2(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3))(wrangler@4.148.0(@cloudflare/workers-types@4.20260702.1)(@types/node@25.9.1))
       shiki: 4.1.0
     transitivePeerDependencies:
-      - '@internationalized/date'
       - zod
 
   '@humanspeak/memory-cache@1.2.0': {}
@@ -5425,19 +5382,6 @@ snapshots:
       svelte: 5.57.2(@typescript-eslint/types@8.60.0)
       svelte-toolbelt: 0.10.6(@sveltejs/kit@3.1.0(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@7.1.2(svelte@5.57.2(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(svelte@5.57.2(@typescript-eslint/types@8.60.0))(typescript@6.0.3)(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(svelte@5.57.2(@typescript-eslint/types@8.60.0))
       tabbable: 6.3.0
-    transitivePeerDependencies:
-      - '@sveltejs/kit'
-
-  bits-ui@2.24.1(@internationalized/date@3.12.1)(@sveltejs/kit@3.1.0(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@7.1.2(svelte@5.57.2(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(svelte@5.57.2(@typescript-eslint/types@8.60.0))(typescript@6.0.3)(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(svelte@5.57.2(@typescript-eslint/types@8.60.0)):
-    dependencies:
-      '@floating-ui/core': 1.8.0
-      '@floating-ui/dom': 1.8.0
-      '@internationalized/date': 3.12.1
-      esm-env: 1.2.2
-      runed: 0.35.1(@sveltejs/kit@3.1.0(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@7.1.2(svelte@5.57.2(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(svelte@5.57.2(@typescript-eslint/types@8.60.0))(typescript@6.0.3)(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(svelte@5.57.2(@typescript-eslint/types@8.60.0))
-      svelte: 5.57.2(@typescript-eslint/types@8.60.0)
-      svelte-toolbelt: 0.10.7(@sveltejs/kit@3.1.0(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@7.1.2(svelte@5.57.2(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(svelte@5.57.2(@typescript-eslint/types@8.60.0))(typescript@6.0.3)(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(svelte@5.57.2(@typescript-eslint/types@8.60.0))
-      tabbable: 6.5.3
     transitivePeerDependencies:
       - '@sveltejs/kit'
 
@@ -7165,15 +7109,6 @@ snapshots:
     transitivePeerDependencies:
       - '@sveltejs/kit'
 
-  svelte-toolbelt@0.10.7(@sveltejs/kit@3.1.0(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@7.1.2(svelte@5.57.2(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(svelte@5.57.2(@typescript-eslint/types@8.60.0))(typescript@6.0.3)(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(svelte@5.57.2(@typescript-eslint/types@8.60.0)):
-    dependencies:
-      clsx: 2.1.1
-      runed: 0.35.1(@sveltejs/kit@3.1.0(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@7.1.2(svelte@5.57.2(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(svelte@5.57.2(@typescript-eslint/types@8.60.0))(typescript@6.0.3)(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(svelte@5.57.2(@typescript-eslint/types@8.60.0))
-      style-to-object: 1.0.11
-      svelte: 5.57.2(@typescript-eslint/types@8.60.0)
-    transitivePeerDependencies:
-      - '@sveltejs/kit'
-
   svelte-toolbelt@0.7.1(svelte@5.57.2(@typescript-eslint/types@8.60.0)):
     dependencies:
       clsx: 2.1.1
@@ -7212,11 +7147,7 @@ snapshots:
 
   tabbable@6.3.0: {}
 
-  tabbable@6.5.3: {}
-
   tailwind-merge@3.6.0: {}
-
-  tailwind-merge@3.7.3: {}
 
   tailwind-variants@3.2.2(tailwind-merge@3.6.0)(tailwindcss@4.3.0):
     dependencies:
