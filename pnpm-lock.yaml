@@ -116,7 +116,7 @@ importers:
         version: 5.3.1
       '@humanspeak/docs-kit':
         specifier: github:humanspeak/docs-kit#2026.12.2
-        version: https://codeload.github.com/humanspeak/docs-kit/tar.gz/31bbb52b7b9b263750e29be1e222a95acc16863e(71a2edfd8cdf25537d0743e14380554c)
+        version: https://codeload.github.com/humanspeak/docs-kit/tar.gz/31bbb52b7b9b263750e29be1e222a95acc16863e(@cloudflare/workers-types@4.20260702.1)(@humanspeak/svelte-markdown@1.9.5(shiki@4.1.0)(svelte@5.57.2(@typescript-eslint/types@8.60.0)))(@humanspeak/svelte-motion@2.5.1(svelte@5.57.2(@typescript-eslint/types@8.60.0)))(@lucide/svelte@1.16.0(svelte@5.57.2(@typescript-eslint/types@8.60.0)))(@sveltejs/kit@3.1.0(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@7.1.2(svelte@5.57.2(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(svelte@5.57.2(@typescript-eslint/types@8.60.0))(typescript@6.0.3)(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(mode-watcher@1.1.0(svelte@5.57.2(@typescript-eslint/types@8.60.0)))(rollup@4.52.5)(svelte@5.57.2(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3))(wrangler@4.148.0(@cloudflare/workers-types@4.20260702.1)(@types/node@25.9.1))(zod@4.4.3)
       '@humanspeak/svelte-markdown':
         specifier: ^1.8.7
         version: 1.9.5(shiki@4.1.0)(svelte@5.57.2(@typescript-eslint/types@8.60.0))
@@ -657,16 +657,9 @@ packages:
       '@humanspeak/svelte-markdown': '>=1.0.0'
       '@humanspeak/svelte-motion': '>=0.1.0'
       '@lucide/svelte': '>=0.400.0'
-      '@sentry/sveltekit': '>=10.0.0'
       '@sveltejs/kit': ^3.0.0
       mode-watcher: ^1.0.0
-      shiki: '>=3.0.0'
       svelte: ^5.0.0
-    peerDependenciesMeta:
-      '@sentry/sveltekit':
-        optional: true
-      shiki:
-        optional: true
 
   '@humanspeak/memory-cache@1.2.0':
     resolution: {integrity: sha512-im7GIIpgjdD6Fx68xCeiXw3XiDv30/WMRAaodMm+ep0ptYfEUd0cdNeTAylHGIRTJIeByKFHdTmPjAktyDM/JQ==}
@@ -2966,8 +2959,8 @@ packages:
   ms@2.1.3:
     resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
 
-  nanoid@3.3.12:
-    resolution: {integrity: sha512-ZB9RH/39qpq5Vu6Y+NmUaFhQR6pp+M2Xt76XBnEwDaGcVAqhlvxrl3B2bKS5D3NH3QR76v3aSrKaF/Kiy7lEtQ==}
+  nanoid@3.3.20:
+    resolution: {integrity: sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==}
     engines: {node: ^10 || ^12 || ^13.7 || ^14 || >=15.0.1}
     hasBin: true
 
@@ -3116,8 +3109,8 @@ packages:
   postcss-value-parser@4.2.0:
     resolution: {integrity: sha512-1NNCs6uurfkVbeXG4S8JFT9t19m45ICnif8zWLd5oPSZ50QnwMfK+H3jv408d4jw/7Bttv5axS5IiHoLaVNHeQ==}
 
-  postcss@8.5.15:
-    resolution: {integrity: sha512-FfR8sjd4em2T6fb3I2MwAJU7HWVMr9zba+enmQeeWFfCbm+UOC/0X4DS8XtpUTMwWMGbjKYP7xjfNekzyGmB3A==}
+  postcss@8.5.35:
+    resolution: {integrity: sha512-BcO2AITrmcLMT9E6ePMePF2b8zIO3bDQrwcojnCZFncJ0V5cdITS09TOST7mj1wm/lCCMPmwkYUX3kY5zdLifA==}
     engines: {node: ^10 || ^12 || >=14}
 
   posthog-js@1.438.1:
@@ -3455,6 +3448,10 @@ packages:
   source-map-js@1.2.1:
     resolution: {integrity: sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA==}
     engines: {node: '>=0.10.0'}
+
+  source-map-js@1.3.0:
+    resolution: {integrity: sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==}
+    engines: {node: '>=6.0.0'}
 
   space-separated-tokens@2.0.2:
     resolution: {integrity: sha512-PEGlAwrG8yXGXRjW32fGbg66JAlOAwbObuqVoJpv/mRgoWDQfgH1wDPvtzWyUSNAXBGSk8h755YDbbcEy3SH2Q==}
@@ -4237,8 +4234,8 @@ snapshots:
       '@humanfs/core': 0.19.1
       '@humanwhocodes/retry': 0.4.3
 
-  '@humanspeak/docs-kit@https://codeload.github.com/humanspeak/docs-kit/tar.gz/31bbb52b7b9b263750e29be1e222a95acc16863e(71a2edfd8cdf25537d0743e14380554c)':
-    dependencies:
+  ? '@humanspeak/docs-kit@https://codeload.github.com/humanspeak/docs-kit/tar.gz/31bbb52b7b9b263750e29be1e222a95acc16863e(@cloudflare/workers-types@4.20260702.1)(@humanspeak/svelte-markdown@1.9.5(shiki@4.1.0)(svelte@5.57.2(@typescript-eslint/types@8.60.0)))(@humanspeak/svelte-motion@2.5.1(svelte@5.57.2(@typescript-eslint/types@8.60.0)))(@lucide/svelte@1.16.0(svelte@5.57.2(@typescript-eslint/types@8.60.0)))(@sveltejs/kit@3.1.0(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@7.1.2(svelte@5.57.2(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(svelte@5.57.2(@typescript-eslint/types@8.60.0))(typescript@6.0.3)(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(mode-watcher@1.1.0(svelte@5.57.2(@typescript-eslint/types@8.60.0)))(rollup@4.52.5)(svelte@5.57.2(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3))(wrangler@4.148.0(@cloudflare/workers-types@4.20260702.1)(@types/node@25.9.1))(zod@4.4.3)'
+  : dependencies:
       '@humanspeak/svelte-markdown': 1.9.5(shiki@4.1.0)(svelte@5.57.2(@typescript-eslint/types@8.60.0))
       '@humanspeak/svelte-motion': 2.5.1(svelte@5.57.2(@typescript-eslint/types@8.60.0))
       '@humanspeak/svelte-satori-fix': 0.0.6(svelte@5.57.2(@typescript-eslint/types@8.60.0))
@@ -4255,6 +4252,11 @@ snapshots:
       '@sentry/sveltekit': 11.9.0(@cloudflare/workers-types@4.20260702.1)(@sveltejs/kit@3.1.0(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@7.1.2(svelte@5.57.2(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(svelte@5.57.2(@typescript-eslint/types@8.60.0))(typescript@6.0.3)(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(rollup@4.52.5)(svelte@5.57.2(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3))(wrangler@4.148.0(@cloudflare/workers-types@4.20260702.1)(@types/node@25.9.1))
       shiki: 4.1.0
     transitivePeerDependencies:
+      - '@cloudflare/workers-types'
+      - rollup
+      - vite
+      - webpack
+      - wrangler
       - zod
 
   '@humanspeak/memory-cache@1.2.0': {}
@@ -5800,9 +5802,9 @@ snapshots:
       esutils: 2.0.3
       globals: 16.4.0
       known-css-properties: 0.37.0
-      postcss: 8.5.15
-      postcss-load-config: 3.1.4(postcss@8.5.15)
-      postcss-safe-parser: 7.0.1(postcss@8.5.15)
+      postcss: 8.5.35
+      postcss-load-config: 3.1.4(postcss@8.5.35)
+      postcss-safe-parser: 7.0.1(postcss@8.5.35)
       semver: 7.8.5
       svelte-eslint-parser: 1.4.0(svelte@5.57.2(@typescript-eslint/types@8.60.0))
     optionalDependencies:
@@ -6464,7 +6466,7 @@ snapshots:
 
   ms@2.1.3: {}
 
-  nanoid@3.3.12: {}
+  nanoid@3.3.20: {}
 
   natural-compare@1.4.0: {}
 
@@ -6598,20 +6600,20 @@ snapshots:
 
   possible-typed-array-names@1.1.0: {}
 
-  postcss-load-config@3.1.4(postcss@8.5.15):
+  postcss-load-config@3.1.4(postcss@8.5.35):
     dependencies:
       lilconfig: 2.1.0
       yaml: 1.10.2
     optionalDependencies:
-      postcss: 8.5.15
+      postcss: 8.5.35
 
-  postcss-safe-parser@7.0.1(postcss@8.5.15):
+  postcss-safe-parser@7.0.1(postcss@8.5.35):
     dependencies:
-      postcss: 8.5.15
+      postcss: 8.5.35
 
-  postcss-scss@4.0.9(postcss@8.5.15):
+  postcss-scss@4.0.9(postcss@8.5.35):
     dependencies:
-      postcss: 8.5.15
+      postcss: 8.5.35
 
   postcss-selector-parser@6.0.10:
     dependencies:
@@ -6625,11 +6627,11 @@ snapshots:
 
   postcss-value-parser@4.2.0: {}
 
-  postcss@8.5.15:
+  postcss@8.5.35:
     dependencies:
-      nanoid: 3.3.12
+      nanoid: 3.3.20
       picocolors: 1.1.1
-      source-map-js: 1.2.1
+      source-map-js: 1.3.0
 
   posthog-js@1.438.1:
     dependencies:
@@ -7003,6 +7005,8 @@ snapshots:
 
   source-map-js@1.2.1: {}
 
+  source-map-js@1.3.0: {}
+
   space-separated-tokens@2.0.2: {}
 
   stackback@0.0.2: {}
@@ -7094,8 +7098,8 @@ snapshots:
       eslint-scope: 8.4.0
       eslint-visitor-keys: 4.2.1
       espree: 10.4.0
-      postcss: 8.5.15
-      postcss-scss: 4.0.9(postcss@8.5.15)
+      postcss: 8.5.35
+      postcss-scss: 4.0.9(postcss@8.5.35)
       postcss-selector-parser: 7.1.0
     optionalDependencies:
       svelte: 5.57.2(@typescript-eslint/types@8.60.0)
@@ -7355,7 +7359,7 @@ snapshots:
     dependencies:
       lightningcss: 1.32.0
       picomatch: 4.0.4
-      postcss: 8.5.15
+      postcss: 8.5.35
       rolldown: 1.0.2
       tinyglobby: 0.2.16
     optionalDependencies:
