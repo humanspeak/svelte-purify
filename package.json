@@ -127,11 +127,6 @@
     "publishConfig": {
         "access": "public"
     },
-    "pnpm": {
-        "onlyBuiltDependencies": [
-            "esbuild"
-        ]
-    },
     "tags": [
         "svelte",
         "DOMPurify"
