@@ -59,7 +59,7 @@ importers:
         version: 10.1.8(eslint@10.4.0(jiti@2.6.1)(supports-color@10.2.2))
       eslint-plugin-svelte:
         specifier: ^3.18.0
-        version: 3.18.0(eslint@10.4.0(jiti@2.6.1)(supports-color@10.2.2))(svelte@5.57.2(@typescript-eslint/types@8.60.0))
+        version: 3.24.1(eslint@10.4.0(jiti@2.6.1)(supports-color@10.2.2))(svelte@5.57.2(@typescript-eslint/types@8.60.0))
       globals:
         specifier: ^17.6.0
         version: 17.6.0
@@ -116,7 +116,7 @@ importers:
         version: 5.3.1
       '@humanspeak/docs-kit':
         specifier: github:humanspeak/docs-kit#2026.12.2
-        version: https://codeload.github.com/humanspeak/docs-kit/tar.gz/31bbb52b7b9b263750e29be1e222a95acc16863e(71a2edfd8cdf25537d0743e14380554c)
+        version: https://codeload.github.com/humanspeak/docs-kit/tar.gz/31bbb52b7b9b263750e29be1e222a95acc16863e(@cloudflare/workers-types@4.20260702.1)(@humanspeak/svelte-markdown@1.9.5(shiki@4.1.0)(svelte@5.57.2(@typescript-eslint/types@8.60.0)))(@humanspeak/svelte-motion@2.5.1(svelte@5.57.2(@typescript-eslint/types@8.60.0)))(@lucide/svelte@1.16.0(svelte@5.57.2(@typescript-eslint/types@8.60.0)))(@sveltejs/kit@3.1.0(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@7.1.2(svelte@5.57.2(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(svelte@5.57.2(@typescript-eslint/types@8.60.0))(typescript@6.0.3)(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(mode-watcher@1.1.0(svelte@5.57.2(@typescript-eslint/types@8.60.0)))(rollup@4.52.5)(svelte@5.57.2(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3))(wrangler@4.148.0(@cloudflare/workers-types@4.20260702.1)(@types/node@25.9.1))(zod@4.4.3)
       '@humanspeak/svelte-markdown':
         specifier: ^1.8.7
         version: 1.9.5(shiki@4.1.0)(svelte@5.57.2(@typescript-eslint/types@8.60.0))
@@ -198,7 +198,7 @@ importers:
         version: 2.32.0(@typescript-eslint/parser@8.60.0(eslint@10.4.0(jiti@2.6.1)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@10.4.0(jiti@2.6.1)(supports-color@10.2.2))(supports-color@10.2.2)
       eslint-plugin-svelte:
         specifier: ^3.18.0
-        version: 3.18.0(eslint@10.4.0(jiti@2.6.1)(supports-color@10.2.2))(svelte@5.57.2(@typescript-eslint/types@8.60.0))
+        version: 3.24.1(eslint@10.4.0(jiti@2.6.1)(supports-color@10.2.2))(svelte@5.57.2(@typescript-eslint/types@8.60.0))
       eslint-plugin-unused-imports:
         specifier: ^4.4.1
         version: 4.4.1(@typescript-eslint/eslint-plugin@8.60.0(@typescript-eslint/parser@8.60.0(eslint@10.4.0(jiti@2.6.1)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@10.4.0(jiti@2.6.1)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@10.4.0(jiti@2.6.1)(supports-color@10.2.2))
@@ -657,16 +657,9 @@ packages:
       '@humanspeak/svelte-markdown': '>=1.0.0'
       '@humanspeak/svelte-motion': '>=0.1.0'
       '@lucide/svelte': '>=0.400.0'
-      '@sentry/sveltekit': '>=10.0.0'
       '@sveltejs/kit': ^3.0.0
       mode-watcher: ^1.0.0
-      shiki: '>=3.0.0'
       svelte: ^5.0.0
-    peerDependenciesMeta:
-      '@sentry/sveltekit':
-        optional: true
-      shiki:
-        optional: true
 
   '@humanspeak/memory-cache@1.2.0':
     resolution: {integrity: sha512-im7GIIpgjdD6Fx68xCeiXw3XiDv30/WMRAaodMm+ep0ptYfEUd0cdNeTAylHGIRTJIeByKFHdTmPjAktyDM/JQ==}
@@ -2302,8 +2295,8 @@ packages:
       '@typescript-eslint/parser':
         optional: true
 
-  eslint-plugin-svelte@3.18.0:
-    resolution: {integrity: sha512-vc3P37lrDronWDb2kPXiG8sqkuiMqitGXSSaflb7Y+jpDgNoAzW8i7tdqyJKpcLZmFIqZCD+je2oZRf9qyRyBw==}
+  eslint-plugin-svelte@3.24.1:
+    resolution: {integrity: sha512-XYzp318u8UkDH4ZdRkdSomOYnwMTeJP2Zw9u6DuBj3mViFZD8zS+mhfTYq34plm3SH9eF7ZaiYJfQYq2xMhPHg==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
     peerDependencies:
       eslint: ^8.57.1 || ^9.0.0 || ^10.0.0
@@ -3530,9 +3523,9 @@ packages:
       svelte: ^4.0.0 || ^5.0.0-next.0
       typescript: ^5.0.0 || ^6.0.0
 
-  svelte-eslint-parser@1.4.0:
-    resolution: {integrity: sha512-fjPzOfipR5S7gQ/JvI9r2H8y9gMGXO3JtmrylHLLyahEMquXI0lrebcjT+9/hNgDej0H7abTyox5HpHmW1PSWA==}
-    engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0, pnpm: 10.18.3}
+  svelte-eslint-parser@1.13.0:
+    resolution: {integrity: sha512-ddSCCAsa+47Z4zp72x8gN2t/efBS5YJo4rbXvg6hqjIwGMyXCtShqILKF6WWXHtuPk2sHj8wWIJYie1eRb/5og==}
+    engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0, pnpm: 12.23.0}
     peerDependencies:
       svelte: ^3.37.0 || ^4.0.0 || ^5.0.0
     peerDependenciesMeta:
@@ -4237,8 +4230,8 @@ snapshots:
       '@humanfs/core': 0.19.1
       '@humanwhocodes/retry': 0.4.3
 
-  '@humanspeak/docs-kit@https://codeload.github.com/humanspeak/docs-kit/tar.gz/31bbb52b7b9b263750e29be1e222a95acc16863e(71a2edfd8cdf25537d0743e14380554c)':
-    dependencies:
+  ? '@humanspeak/docs-kit@https://codeload.github.com/humanspeak/docs-kit/tar.gz/31bbb52b7b9b263750e29be1e222a95acc16863e(@cloudflare/workers-types@4.20260702.1)(@humanspeak/svelte-markdown@1.9.5(shiki@4.1.0)(svelte@5.57.2(@typescript-eslint/types@8.60.0)))(@humanspeak/svelte-motion@2.5.1(svelte@5.57.2(@typescript-eslint/types@8.60.0)))(@lucide/svelte@1.16.0(svelte@5.57.2(@typescript-eslint/types@8.60.0)))(@sveltejs/kit@3.1.0(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@7.1.2(svelte@5.57.2(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(svelte@5.57.2(@typescript-eslint/types@8.60.0))(typescript@6.0.3)(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(mode-watcher@1.1.0(svelte@5.57.2(@typescript-eslint/types@8.60.0)))(rollup@4.52.5)(svelte@5.57.2(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3))(wrangler@4.148.0(@cloudflare/workers-types@4.20260702.1)(@types/node@25.9.1))(zod@4.4.3)'
+  : dependencies:
       '@humanspeak/svelte-markdown': 1.9.5(shiki@4.1.0)(svelte@5.57.2(@typescript-eslint/types@8.60.0))
       '@humanspeak/svelte-motion': 2.5.1(svelte@5.57.2(@typescript-eslint/types@8.60.0))
       '@humanspeak/svelte-satori-fix': 0.0.6(svelte@5.57.2(@typescript-eslint/types@8.60.0))
@@ -4255,6 +4248,11 @@ snapshots:
       '@sentry/sveltekit': 11.9.0(@cloudflare/workers-types@4.20260702.1)(@sveltejs/kit@3.1.0(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@7.1.2(svelte@5.57.2(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(svelte@5.57.2(@typescript-eslint/types@8.60.0))(typescript@6.0.3)(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3)))(rollup@4.52.5)(svelte@5.57.2(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@25.9.1)(esbuild@0.28.1)(jiti@2.6.1)(tsx@4.22.3))(wrangler@4.148.0(@cloudflare/workers-types@4.20260702.1)(@types/node@25.9.1))
       shiki: 4.1.0
     transitivePeerDependencies:
+      - '@cloudflare/workers-types'
+      - rollup
+      - vite
+      - webpack
+      - wrangler
       - zod
 
   '@humanspeak/memory-cache@1.2.0': {}
@@ -5792,7 +5790,7 @@ snapshots:
       - eslint-import-resolver-webpack
       - supports-color
 
-  eslint-plugin-svelte@3.18.0(eslint@10.4.0(jiti@2.6.1)(supports-color@10.2.2))(svelte@5.57.2(@typescript-eslint/types@8.60.0)):
+  eslint-plugin-svelte@3.24.1(eslint@10.4.0(jiti@2.6.1)(supports-color@10.2.2))(svelte@5.57.2(@typescript-eslint/types@8.60.0)):
     dependencies:
       '@eslint-community/eslint-utils': 4.9.1(eslint@10.4.0(jiti@2.6.1)(supports-color@10.2.2))
       '@jridgewell/sourcemap-codec': 1.6.0
@@ -5804,7 +5802,7 @@ snapshots:
       postcss-load-config: 3.1.4(postcss@8.5.15)
       postcss-safe-parser: 7.0.1(postcss@8.5.15)
       semver: 7.8.5
-      svelte-eslint-parser: 1.4.0(svelte@5.57.2(@typescript-eslint/types@8.60.0))
+      svelte-eslint-parser: 1.13.0(svelte@5.57.2(@typescript-eslint/types@8.60.0))
     optionalDependencies:
       svelte: 5.57.2(@typescript-eslint/types@8.60.0)
     transitivePeerDependencies:
@@ -7089,7 +7087,7 @@ snapshots:
     transitivePeerDependencies:
       - picomatch
 
-  svelte-eslint-parser@1.4.0(svelte@5.57.2(@typescript-eslint/types@8.60.0)):
+  svelte-eslint-parser@1.13.0(svelte@5.57.2(@typescript-eslint/types@8.60.0)):
     dependencies:
       eslint-scope: 8.4.0
       eslint-visitor-keys: 4.2.1
@@ -7097,6 +7095,7 @@ snapshots:
       postcss: 8.5.15
       postcss-scss: 4.0.9(postcss@8.5.15)
       postcss-selector-parser: 7.1.0
+      semver: 7.8.5
     optionalDependencies:
       svelte: 5.57.2(@typescript-eslint/types@8.60.0)
 
