@@ -5,12 +5,8 @@
         ".github/scripts/release-publication.mjs": "c03d90062b6fcb38e11f9bb4cb5fd8c9a14a34a56bb67870f64d81af43f56e8e",
         ".github/scripts/release-publication.test.mjs": "a6176fdcf61b0d118670ce1d43a09f39a12d4171e1ab6fed7960dfe048145ebf",
         ".github/scripts/release-workflow.test.mjs": "3a131742d49cb7e643ddfbc91582a9c9722f7bce9cbb6976a1a4e9097ff77243",
-        ".github/workflows/cache-cleanup.yml": "20d85e8852f7419d774bba5548227465f253e6335e82abf64c2cf86026c10351",
-        ".github/workflows/codeql.yml": "14b3f1444de983748595782cc843c888424bc357dd855263a81a2959f54fe42f",
-        ".github/workflows/npm-publish.yml": "97fb2b922f1fcfef1273666e8d583c610c8aba162ad430dd2a16c80c0ab69b89",
-        ".github/workflows/prune-closed-plans.yml": "5e7f9b157109011c7ed2e7bdebcaa31850188d469f90c85a0ce8a9fa766ae47c",
-        ".github/workflows/run-tests.yml": "750d4a5a2e30287c3ab876a32898cffc3d42f6ec21755e200329521fac79d825",
-        ".github/workflows/stale-pr.yml": "bf105936a63ad18bee77a5b991e9cfbd6ce92c2d2b2cc4daf141679172c797a5"
+        ".github/workflows/npm-publish.yml": "90d56364d7880cc833f5bdd185ac80cb7c40c2000d26d19d82afd9c8db1c1bde",
+        ".github/workflows/run-tests.yml": "750d4a5a2e30287c3ab876a32898cffc3d42f6ec21755e200329521fac79d825"
     },
     "repository": "humanspeak/docs-kit",
     "revision": "31bbb52b7b9b263750e29be1e222a95acc16863e"
